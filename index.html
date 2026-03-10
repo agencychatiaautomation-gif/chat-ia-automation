@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat IA Automation</title>
+<style>
+body { margin: 0; font-family: 'Arial', sans-serif; overflow-x: hidden; }
+#fondoAnimado { position: fixed; top:0; left:0; width:100%; height:100%; z-index: -1; }
+header { background-color: rgba(0,0,0,0.8); padding: 10px 20px; position: fixed; width: 100%; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; }
+header nav a { margin: 0 10px; font-weight: bold; color: white; }
+.logo { display: flex; align-items: center; }
+.logo img { height: 50px; margin-right: 10px; }
+main { padding-top: 100px; text-align: center; color: white; }
+.hero { padding: 50px 20px; }
+.hero h1 { font-size: 3em; }
+.hero p { font-size: 1.2em; margin-top: 20px; }
+.buttons { margin: 20px 0; }
+.buttons a { padding: 15px 30px; margin: 0 10px; font-size: 1.2em; border-radius: 8px; font-weight: bold; }
+.btn-blue { background-color: #007BFF; color: white; }
+.btn-orange { background-color: #FFA500; color: black; }
+.services { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 50px 20px; }
+.service-card { background-color: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; width: 300px; text-align: left; }
+.service-card h3 { font-size: 1.5em; color: black; }
+.service-card p { margin: 10px 0; }
+.highlight { color: #FFA500; font-weight: bold; }
+.faq { padding: 50px 20px; text-align: left; max-width: 800px; margin: auto; }
+.examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 50px 20px; }
+.example-card { background-color: rgba(255,255,255,0.05); width: 250px; height: 250px; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #FFA500; font-weight: bold; font-size: 1.2em; animation: float 4s ease-in-out infinite; }
+.example-card:hover { transform: scale(1.05); transition: 0.3s; }
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); }
+}
+.cta { background-color: rgba(0,0,0,0.8); padding: 50px 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.cta-card { background-color: rgba(255,255,255,0.05); padding: 30px; border-radius: 15px; width: 300px; text-align: center; }
+.cta-card a { display: inline-block; margin-top: 20px; }
+.whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 40px; right: 40px; background-color: #25d366; color: white; border-radius: 50%; text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999; z-index: 100; line-height: 60px; }
+#chatbot { position: fixed; bottom: 120px; right: 40px; width: 300px; max-height: 400px; background: rgba(0,0,0,0.9); border-radius: 15px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 15px #000; z-index: 101; }
+#chat-header { background: #007BFF; color: white; padding: 10px; text-align: center; font-weight: bold; }
+#chat-messages { flex: 1; padding: 10px; overflow-y: auto; font-size: 0.9em; color: white; }
+#chat-input { border: none; padding: 10px; outline: none; width: calc(100% - 20px); }
+</style>
+</head>
+<body>
+<canvas id="fondoAnimado"></canvas>
+<script>
+const canvas = document.getElementById('fondoAnimado');
+const ctx = canvas.getContext('2d');
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+const particles = [];
+for(let i=0;i<100;i++){ particles.push({ x: Math.random()*width, y: Math.random()*height, r: Math.random()*2+1, dx: (Math.random()-0.5)*1.5, dy: (Math.random()-0.5)*1.5 });}
+function animate(){ ctx.fillStyle = '#0f2027'; ctx.fillRect(0,0,width,height); particles.forEach(p => { ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle = '#FFA500'; ctx.fill(); p.x += p.dx; p.y += p.dy; if(p.x<0||p.x>width) p.dx*=-1; if(p.y<0||p.y>height) p.dy*=-1; }); requestAnimationFrame(animate); }
+animate();
+window.addEventListener('resize',()=>{ width=canvas.width=window.innerWidth; height=canvas.height=window.innerHeight; });
+</script>
+<header>
+<div class="logo"><img src="https://i.imgur.com/7yGZaZL.png" alt="Logo Chat IA Automation"><span>Chat IA Automation</span></div>
+<nav>
+<a href="#services">Servicios</a>
+<a href="#how">Cómo funciona</a>
+<a href="#faq">Preguntas frecuentes</a>
+<a href="#cta">Automatiza</a>
+</nav>
+</header>
+<main>
+<section class="hero">
+<h1>Automatiza tu negocio con <span class="highlight">IA</span></h1>
+<p>Ofrecemos soluciones profesionales de Chatbots, llamadas automatizadas y captación de leads para Instagram.</p>
+<div class="buttons">
+<a href="#cta" class="btn-blue">Agendar llamada</a>
+<a href="#cta" class="btn-orange">Comprar ahora</a>
+</div>
+</section>
+<section id="services" class="services">
+<div class="service-card"><h3>Chatbot WhatsApp</h3><p><span class="highlight">Precio:</span> 450€</p><p><span class="highlight">Incluye:</span> Respuestas automáticas, atención 24/7, integración con tu número de WhatsApp.</p></div>
+<div class="service-card"><h3>Chatbot Llamadas y WhatsApp</h3><p><span class="highlight">Precio:</span> 900€</p><p><span class="highlight">Incluye:</span> Atención automática por WhatsApp y llamadas, seguimiento de clientes y mensajes predefinidos.</p></div>
+<div class="service-card"><h3>Captación automática de leads Instagram</h3><p><span class="highlight">Precio:</span> 1200€</p><p><span class="highlight">Incluye:</span> Automatización de mensajes, registro de leads y seguimiento de interacciones.</p></div>
+</section>
+<section id="how" class="hero">
+<h2>Cómo funciona</h2>
+<p>Nuestra inteligencia artificial interactúa con tus clientes de forma automática. Configura respuestas inteligentes, agenda llamadas y captura leads mientras tú te concentras en tu negocio.</p>
+</section>
+<section id="faq" class="faq">
+<h2>Preguntas frecuentes</h2>
+<div class="faq-item"><p><strong>¿Es difícil instalar el chatbot?</strong></p><p>No, nosotros configuramos todo para ti y te entregamos una guía sencilla para integrarlo.</p></div>
+<div class="faq-item"><p><strong>¿Puedo personalizar las respuestas?</strong></p><p>Sí, puedes modificar los mensajes automáticos según la necesidad de tu negocio.</p></div>
+<div class="faq-item"><p><strong>¿Cuánto tiempo tarda en funcionar?</strong></p><p>Una vez configurado, tu chatbot empieza a interactuar automáticamente desde el primer día.</p></div>
+</section>
+<section class="examples">
+<div class="example-card">Chatbot WhatsApp</div>
+<div class="example-card">Chatbot Llamadas</div>
+<div class="example-card">Captación de Leads</div>
+</section>
+<section id="cta" class="cta">
+<h2>Listo para automatizar tu negocio</h2>
+<div class="cta-card"><h3>Agendar llamada</h3><p>Una llamada explicativa donde te mostramos cómo automatizar tu negocio</p><a href="tel:+34640056698" class="btn-blue">Llamar ahora</a></div>
+<div class="cta-card"><h3>Comprar ya</h3><p>Adquiere nuestro servicio de automatización de inmediato</p><a href="tel:+34640056698" class="btn-orange">Comprar</a></div>
+</section>
+</main>
+<a href="https://wa.me/34640056698" class="whatsapp-float" target="_blank">💬</a>
+<div id="chatbot">
+<div id="chat-header">Chat IA Automation</div>
+<div id="chat-messages"></div>
+<input id="chat-input" type="text" placeholder="Escribe tu mensaje...">
+</div>
+<script>
+const chatMessages = document.getElementById('chat-messages');
+const chatInput = document.getElementById('chat-input');
+const responses = {
+"hola": "¡Hola! 👋 Soy tu asistente IA. ¿Quieres saber sobre nuestros servicios?",
+"servicios": "Ofrecemos: 1️⃣ Chatbot WhatsApp, 2️⃣ Chatbot Llamadas y WhatsApp, 3️⃣ Captación automática de leads Instagram.",
+"precio": "Nuestros planes: Chatbot WhatsApp 450€, Chatbot Llamadas y WhatsApp 900€, Captación de Leads 1200€.",
+"contacto": "Puedes agendar una llamada o comprar ahora usando los botones arriba o escribiendo tu número aquí."
+};
+function addMessage(msg,isUser){const div=document.createElement('div');div.textContent=msg;div.style.margin='5px 0';div.style.textAlign=isUser?'right':'left';div.style.background=isUser?'#007BFF':'rgba(255,255,255,0.1)';div.style.padding='8px 12px';div.style.borderRadius='10px';chatMessages.appendChild(div);chatMessages.scrollTop=chatMessages.scrollHeight;}
+chatInput.addEventListener('keypress',function(e){if(e.key==='Enter'&&chatInput.value.trim()!==''){const msg=chatInput.value.trim();addMessage(msg,true);chatInput.value='';const reply=responses[msg.toLowerCase()]||"Lo siento, no entendí eso. Puedes escribir 'servicios', 'precio' o 'contacto'.";addMessage("Escribiendo...",false);setTimeout(()=>{chatMessages.removeChild(chatMessages.lastChild);addMessage(reply,false);},1200);}});
+</script>
+</body>
+</html>
